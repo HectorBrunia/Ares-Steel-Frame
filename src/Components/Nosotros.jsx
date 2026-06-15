@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FiWind } from "react-icons/fi";
 import { GiInsectJaws } from "react-icons/gi";
 import { PiVirusFill } from "react-icons/pi";
@@ -40,37 +40,45 @@ const videos = [
   },
 ];
 
-const Nosotros = () => {
-  const videoRefs = useRef([]); // Referencias a los videos
+const AUTO_ADVANCE_MS = 10000;
 
-  // Reproducir el primer video al cargar el componente
-  useEffect(() => {
-    if (videoRefs.current[0]) {
-      videoRefs.current[0].play();
-    }
+const Nosotros = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const videoRefs = useRef([]);
+  const intervalRef = useRef(null);
+
+  const handleVideoChange = useCallback((index) => {
+    setActiveIndex(index);
   }, []);
 
-  // Cambiar el input marcado y reproducir el video correcto cada 5 segundos
-
-  // Manejar el cambio de video (automático o por clic del usuario)
-  const handleVideoChange = (index) => {
-    // Cambiar el input marcado
-    const input = document.getElementById(`s${index + 1}`);
-    if (input) {
-      input.checked = true;
+  const startAutoAdvance = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
     }
+    intervalRef.current = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % videos.length);
+    }, AUTO_ADVANCE_MS);
+  }, []);
 
-    // Reproducir solo el video actual, pausar los demás
+  useEffect(() => {
+    startAutoAdvance();
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [startAutoAdvance]);
+
+  useEffect(() => {
     videoRefs.current.forEach((video, i) => {
-      if (video) {
-        if (i === index) {
-          video.play();
-        } else {
-          video.pause();
-        }
+      if (!video) return;
+      if (i === activeIndex) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
       }
     });
-  };
+  }, [activeIndex]);
 
   return (
     <>
@@ -85,8 +93,11 @@ const Nosotros = () => {
               type="radio"
               name="slaider"
               id={`s${index + 1}`}
-              defaultChecked={index === 0}
-              onChange={() => handleVideoChange(index)} // Detectar el clic manual
+              checked={activeIndex === index}
+              onChange={() => {
+                handleVideoChange(index);
+                startAutoAdvance();
+              }}
             />
           ))}
           <div className="cards ">
@@ -99,11 +110,12 @@ const Nosotros = () => {
                 <div className="card">
                   <div className="image">
                     <video
-                      ref={(el) => (videoRefs.current[index] = el)} // Guardar la referencia
+                      ref={(el) => (videoRefs.current[index] = el)}
                       className="h-[300px] w-[170px] md:w-[250px] md:h-[450px] md:mt-4 object-cover rounded-2xl shadow-2xl mx-auto"
                       src={video.video}
                       loop
                       muted
+                      playsInline
                     />
                   </div>
                   <div className="text-center md:p-6 w-[200px] md:w-[400px] ">
