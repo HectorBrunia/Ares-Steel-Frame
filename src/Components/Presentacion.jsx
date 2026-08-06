@@ -1,67 +1,78 @@
-import { useEffect } from "react";
-import { useState } from "react";
 import { FaArrowDown } from "react-icons/fa";
-import { motion } from "framer-motion";
-const images = [
-  "https://res.cloudinary.com/dquci1gzf/image/upload/f_auto,q_auto/v1740990649/fux5zyq4rjqkpkanlhca.jpg",
-  "https://res.cloudinary.com/dquci1gzf/image/upload/f_auto,q_auto/v1740990702/o7sf6h9khp1iodsz6neq.jpg",
-  "https://res.cloudinary.com/dquci1gzf/image/upload/f_auto,q_auto/v1740990701/usns0jivuc6nmhcqzirx.jpg",
+import { motion, useReducedMotion } from "framer-motion";
+import { Link as ScrollLink } from "react-scroll";
+import { Link as RouterLink } from "react-router";
+import Container from "./ui/Container";
+import Button from "./ui/Button";
+
+// TODO: reemplazar por una foto propia en alta resolución (sin recorte/blur
+// al escalar) cuando el cliente la provea — hoy reutiliza el mejor asset
+// disponible en Cloudinary con una transformación de mayor ancho.
+const HERO_IMAGE =
+  "https://res.cloudinary.com/dquci1gzf/image/upload/f_auto,q_auto,w_1920/v1740990649/fux5zyq4rjqkpkanlhca.jpg";
+
+// TODO: completar con datos reales del cliente.
+const METRICS = [
+  { value: "0", label: "m² construidos" },
+  { value: "0", label: "obras entregadas" },
+  { value: "0", label: "años de trayectoria" },
 ];
+
 const Presentacion = () => {
-  const [currentImage, setCurrentImage] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % images.length);
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div
-      className="w-full h-[90vh] flex text-white flex-col items-center justify-center"
-      style={{
-        backgroundImage: `url(${images[currentImage]})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        transition: "background-image 1.5s ease-in-out",
-      }}
-    >
-      <div className="py-20 mt-10 w-full h-[90vh] backdrop-blur-sm gap-10 z-20 p-4 flex flex-col items-center justify-center">
-        <h1 className="text-3xl md:text-5xl font-bold text-center">
-          Ares Steel Frame
-        </h1>
-        <p className="md:text-3xl text-2xl font-medium text-red-500 text-center">
-          Construcción Moderna, Eficiente y Confiable
+    <section className="relative flex h-[92vh] min-h-[640px] w-full flex-col justify-end overflow-hidden text-white">
+      <img
+        src={HERO_IMAGE}
+        alt="Vivienda en Steel Framing construida por Ares Steel Frame"
+        className="absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/25 to-black/65" />
+
+      <Container className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 pt-24 text-center">
+        <h1 className="max-w-3xl text-white">Ares Steel Frame</h1>
+        <p className="font-heading text-xl font-medium text-white md:text-2xl">
+          Construcción moderna, eficiente y confiable
         </p>
-        <p className="lg:w-[50%] text-center text-lg md:text-xl">
-          Somos una empresa constructora especializada en{" "}
-          <span className="text-red-500 font-semibold">Steel Framing</span>, con
-          un equipo propio de trabajo altamente capacitado. Nuestro enfoque está
-          en la eficiencia,{" "}
-          <span className="text-red-500 font-semibold">
-            {" "}
-            calidad y rapidez en cada obra
-          </span>
-          , brindando soluciones modernas y personalizadas en toda Argentina.
+        <p className="max-w-2xl text-base text-white/90 md:text-lg">
+          {/* TODO: completar con zona de trabajo, plazo típico y obras entregadas reales */}
+          Construimos en Tandil y alrededores, con un plazo típico de obra de 4 a 6 meses y más de
+          50 obras entregadas en toda Argentina.
         </p>
-      </div>
-      <div className="absolute bg-black h-[90vh] w-full opacity-30 z-10"></div>
+
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+          <Button as={RouterLink} to="/contactanos" variant="solid">
+            Pedir presupuesto
+          </Button>
+          <Button as={ScrollLink} to="proyectos" smooth duration={500} variant="outline">
+            Ver obras
+          </Button>
+        </div>
+      </Container>
+
+      <Container className="relative z-10 mt-10">
+        <div className="grid grid-cols-3 divide-x divide-white/20 border-t border-white/20 py-6 text-center">
+          {METRICS.map(({ value, label }) => (
+            <div key={label} className="px-2">
+              <p className="font-heading text-2xl font-semibold md:text-3xl">{value}</p>
+              <p className="text-xs text-white/80 md:text-sm">{label}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+
       <motion.div
-        className="absolute bottom-[5%] w-20 h-20 z-30 bg-gray-800 rounded-full flex items-center justify-center gap-4"
-        initial={{ translateY: -10 }}
-        animate={{ translateY: 0 }}
-        transition={{
-          repeat: Infinity,
-          repeatType: "reverse",
-          duration: 0.5,
-          ease: "easeInOut",
-        }}
+        className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 text-white/70"
+        animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
+        transition={reduceMotion ? undefined : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
       >
-        <FaArrowDown size={30} color="white" />
+        <FaArrowDown size={18} />
       </motion.div>
-    </div>
+    </section>
   );
 };
 

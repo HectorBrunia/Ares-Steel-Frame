@@ -1,15 +1,15 @@
-import { ParallaxProvider } from "react-scroll-parallax";
-import Nosotros from "../Components/Nosotros";
 import Presentacion from "../Components/Presentacion";
 import Servicios from "../Components/Servicio";
+import SistemasConstructivos from "../Components/SistemasConstructivos";
+import ComparisonTable from "../Components/ComparisonTable";
+import ProcessTimeline from "../Components/ProcessTimeline";
 import Proyectos from "../Components/Proyectos";
+import FaqAccordion from "../Components/FaqAccordion";
 import Contacto from "../Components/Contacto";
-import SestemasConstructivos from "../Components/SistemasConstructivos";
 
 import "leaflet/dist/leaflet.css";
 import { Helmet } from "react-helmet-async";
-import InstagramFeed from "../Components/InstagramFedd";
-import FacebookFedd from "../Components/FacebookFedd";
+
 const Home = () => {
   return (
     <>
@@ -53,24 +53,15 @@ const Home = () => {
           content="https://res.cloudinary.com/dquci1gzf/image/upload/v1740990703/yxagaxbyhmadpibqxkgl.jpg"
         />
       </Helmet>
-      <div className="felx-col overflow-hidden items-center justify-center">
-        <section id="nosotros">
-          <Presentacion />
-
-          <Nosotros />
-        </section>
-
-        <ParallaxProvider>
-          <Servicios />
-        </ParallaxProvider>
-
-        <SestemasConstructivos />
+      <div>
+        <Presentacion />
+        <Servicios />
+        <SistemasConstructivos />
+        <ComparisonTable />
+        <ProcessTimeline />
         <Proyectos />
-        <InstagramFeed />
-        {/* <FacebookFedd /> */}
-        <section id="contacto">
-          <Contacto />
-        </section>
+        <FaqAccordion />
+        <Contacto />
       </div>
     </>
   );
