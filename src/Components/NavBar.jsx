@@ -11,8 +11,8 @@ const NAV_LINKS = [
   { to: "/trabajaconnos", label: "Trabaja con nosotros" },
 ];
 
-const LOGO_SRC =
-  "https://res.cloudinary.com/dquci1gzf/image/upload/v1740990703/yxagaxbyhmadpibqxkgl.jpg";
+// Logo de marca (fondo negro): se muestra tal cual, en un recuadro redondeado.
+const LOGO_SRC = "/logo-ares.jpg";
 
 const SCROLL_THRESHOLD = 80;
 
@@ -20,6 +20,7 @@ const NavBar = () => {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const [scrolledPastThreshold, setScrolledPastThreshold] = useState(false);
+  const [pageProgress, setPageProgress] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
@@ -30,7 +31,12 @@ const NavBar = () => {
 
   useEffect(() => {
     if (!isHome) return;
-    const handleScroll = () => setScrolledPastThreshold(window.scrollY > SCROLL_THRESHOLD);
+    const handleScroll = () => {
+      const { scrollY } = window;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolledPastThreshold(scrollY > SCROLL_THRESHOLD);
+      setPageProgress(maxScroll > 0 ? Math.min(scrollY / maxScroll, 1) : 0);
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -91,7 +97,7 @@ const NavBar = () => {
               key={to}
               to={to}
               end={end}
-              className={`group relative rounded-sm py-2 text-[15px] font-medium tracking-[0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${textColorClass}`}
+              className={`group relative rounded-sm py-2 text-[15px] font-medium tracking-[0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text ${textColorClass}`}
             >
               {({ isActive }) => (
                 <>
@@ -123,6 +129,18 @@ const NavBar = () => {
           <Menu size={26} />
         </button>
       </Container>
+
+      {isHome && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
+        >
+          <div
+            className="h-full origin-left bg-accent transition-transform duration-150 ease-out"
+            style={{ transform: `scaleX(${pageProgress})` }}
+          />
+        </div>
+      )}
 
       <AnimatePresence>
         {isOpen && (

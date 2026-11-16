@@ -150,25 +150,25 @@ const TrabajaConNos = () => {
         <meta name="author" content="Ares Steel Frame" />
         <meta
           name="keywords"
-          content="Contactanos para más información sobre construcción en Steel Frame."
+          content="Sumate al equipo de Ares Steel Frame y trabajá en obras de construcción en Steel Framing."
         />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:site_name" content="Ares Steel Frame" />
-        <title>Trabaja con nosotros - Ares Steel Frame</title>
+        <title>Trabaja con nosotros | Ares Steel Frame</title>
         <meta
           name="description"
-          content="Contactanos para más información sobre construcción en Steel Frame."
+          content="Sumate al equipo de Ares Steel Frame y trabajá en obras de construcción en Steel Framing."
         />
 
         {/* Open Graph (Facebook, WhatsApp, LinkedIn, etc.) */}
         <meta property="og:title" content="Ares Steel Frame" />
         <meta
           property="og:description"
-          content="Contactanos para más información sobre construcción en Steel Frame."
+          content="Sumate al equipo de Ares Steel Frame y trabajá en obras de construcción en Steel Framing."
         />
         <meta
           property="og:image"
-          content="https://res.cloudinary.com/dquci1gzf/image/upload/v1740990703/yxagaxbyhmadpibqxkgl.jpg"
+          content="https://aressteelframe.com/og-image.jpg"
         />
         <meta property="og:url" content="https://aressteelframe.com/" />
         <meta property="og:type" content="website" />
@@ -178,11 +178,11 @@ const TrabajaConNos = () => {
         <meta name="twitter:title" content="Ares Steel Frame" />
         <meta
           name="twitter:description"
-          content="Contactanos para más información sobre construcción en Steel Frame."
+          content="Sumate al equipo de Ares Steel Frame y trabajá en obras de construcción en Steel Framing."
         />
         <meta
           name="twitter:image"
-          content="https://res.cloudinary.com/dquci1gzf/image/upload/v1740990703/yxagaxbyhmadpibqxkgl.jpg"
+          content="https://aressteelframe.com/og-image.jpg"
         />
       </Helmet>
       <div className="py-30">
@@ -191,7 +191,7 @@ const TrabajaConNos = () => {
           onSubmit={handleSubmit(onSubmit)}
           className="max-w-4xl mx-auto p-6 flex flex-col rounded-lg gap-4 shadow-md"
         >
-          <h2 className="text-red-600 text-center text-2xl font-bold">
+          <h2 className="text-ink text-center text-2xl font-bold">
             Trabaja con Nosotros
           </h2>
           <h3 className=" p-4 ">
@@ -215,7 +215,7 @@ const TrabajaConNos = () => {
               error={errors.email}
             />
             <div className="col-start-1 row-start-2">
-              <label className="block font-semibold text-red-600 mt-4">
+              <label className="block font-semibold text-ink mt-4">
                 Número de contacto
               </label>
               <PhoneInput
@@ -230,7 +230,7 @@ const TrabajaConNos = () => {
               />
             </div>
             <div className=" col-start-2 row-start-2 mt-2">
-              <label className="block font-semibold text-red-600 mt-2">
+              <label className="block font-semibold text-ink mt-2">
                 Ubicación
               </label>
               <Select
@@ -246,7 +246,7 @@ const TrabajaConNos = () => {
 
           <div className="sm:grid grid-cols-2 grid-rows-3 gap-2 justify-center items-center">
             <div className="col-span-2 col-start-1 row-start-1">
-              <label className="block font-semibold text-red-600 mt-4">
+              <label className="block font-semibold text-ink mt-4">
                 ¿A qué puesto deseas postularte?
               </label>
               <div className="flex gap-4">
@@ -427,7 +427,7 @@ const TrabajaConNos = () => {
           ) : (
             <button
               type="submit"
-              className="bg-red-600 cursor-pointer text-white w-full py-2 mt-4 rounded"
+              className="bg-accent cursor-pointer text-ink hover:bg-accent-dark w-full py-2 mt-4 rounded"
             >
               Enviar
             </button>

@@ -5,6 +5,7 @@ import Container from "./ui/Container";
 import Section from "./ui/Section";
 import Reveal from "./ui/Reveal";
 import RevealGroup from "./ui/RevealGroup";
+import SectionTitle from "./ui/SectionTitle";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { servicios } from "../utils/servicios";
 
@@ -15,7 +16,7 @@ const ServicioTexto = ({ servicio }) => (
     <p className="mt-4 max-w-md text-ink-muted">{servicio.descripcion}</p>
     <a
       href={servicio.ctaHref}
-      className="mt-6 inline-block text-sm font-medium text-accent underline underline-offset-4 hover:text-accent-dark"
+      className="mt-6 inline-block text-sm font-medium text-accent-text underline underline-offset-4 hover:text-accent-text-dark"
     >
       {servicio.ctaLabel} →
     </a>
@@ -32,9 +33,7 @@ const Servicios = () => {
   return (
     <Section id="servicios" tone="surface-alt">
       <Container>
-        <Reveal as="h2" className="mb-16 text-center">
-          Nuestros Servicios
-        </Reveal>
+        <SectionTitle>Nuestros Servicios</SectionTitle>
 
         {/* Desktop: sticky scroll con indicador de progreso vertical */}
         <div className="hidden lg:grid lg:grid-cols-[2px_1fr_1fr] lg:gap-12">
@@ -103,7 +102,7 @@ const Servicios = () => {
                 <p className="mt-2 text-ink-muted">{servicio.descripcion}</p>
                 <a
                   href={servicio.ctaHref}
-                  className="mt-3 inline-block text-sm font-medium text-accent underline underline-offset-4 hover:text-accent-dark"
+                  className="mt-3 inline-block text-sm font-medium text-accent-text underline underline-offset-4 hover:text-accent-text-dark"
                 >
                   {servicio.ctaLabel} →
                 </a>

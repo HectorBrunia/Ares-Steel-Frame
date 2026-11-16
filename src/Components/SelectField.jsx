@@ -9,7 +9,7 @@ const SelectField = ({
 }) => {
   return (
     <div>
-      <label className="block font-semibold text-red-600">{label}</label>
+      <label className="block font-semibold text-ink">{label}</label>
       <select {...register(name)} className="border w-full p-2 rounded">
         <option value="">{placeholder}</option>
         {options.map((option) => (

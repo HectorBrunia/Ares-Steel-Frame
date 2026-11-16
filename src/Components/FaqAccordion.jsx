@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import Container from "./ui/Container";
 import Section from "./ui/Section";
-import Reveal from "./ui/Reveal";
+import SectionTitle from "./ui/SectionTitle";
 import { faq } from "../utils/faq";
 
 const FaqAccordion = () => {
@@ -19,9 +19,7 @@ const FaqAccordion = () => {
     <Section id="faq" tone="surface">
       <Container>
         <div className="mx-auto max-w-3xl">
-          <Reveal as="h2" className="mb-16 text-center">
-            Preguntas frecuentes
-          </Reveal>
+          <SectionTitle>Preguntas frecuentes</SectionTitle>
 
           <div className="divide-y divide-border border-t border-b border-border">
             {faq.map((item) => {
@@ -64,7 +62,7 @@ const FaqAccordion = () => {
                         }
                         className="overflow-hidden"
                       >
-                        <p className="pb-5 text-ink-muted">{item.respuesta}</p>
+                        <p className="pb-5 whitespace-pre-line text-ink-muted">{item.respuesta}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

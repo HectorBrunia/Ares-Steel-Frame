@@ -2,8 +2,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Única animación de entrada del sitio: opacity + translateY(20px), 500ms,
- * easing cubic-bezier(0.16,1,0.3,1), disparada por scroll (IntersectionObserver
+ * Única animación de entrada del sitio: opacity + translateY(12px), 800ms,
+ * easing cubic-bezier(0.22,1,0.36,1), disparada por scroll (IntersectionObserver
  * vía whileInView) al 25% de visibilidad, una sola vez. Ningún componente de
  * sección debería escribir un `motion.div` propio para animación de entrada —
  * todos pasan por acá para no divergir del spec.
@@ -16,7 +16,7 @@ import { motion, useReducedMotion } from "framer-motion";
  * @param {number} [delay] Delay en segundos, usado para el stagger manual
  *   (ver `RevealGroup`, que lo inyecta automáticamente a sus hijos).
  */
-const Reveal = ({ as = "div", delay = 0, duration = 0.5, className = "", children, ...props }) => {
+const Reveal = ({ as = "div", delay = 0, duration = 0.8, className = "", children, ...props }) => {
   const reduceMotion = useReducedMotion();
 
   if (reduceMotion) {
@@ -33,10 +33,10 @@ const Reveal = ({ as = "div", delay = 0, duration = 0.5, className = "", childre
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration, ease: [0.16, 1, 0.3, 1], delay }}
+      transition={{ duration, ease: [0.22, 1, 0.36, 1], delay }}
       {...props}
     >
       {children}

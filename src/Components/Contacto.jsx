@@ -5,6 +5,7 @@ import { BadgeCheck, FileCheck, HardHat, ShieldCheck } from "lucide-react";
 import Container from "./ui/Container";
 import Section from "./ui/Section";
 import Reveal from "./ui/Reveal";
+import SectionTitle from "./ui/SectionTitle";
 import Button from "./ui/Button";
 import Mapa from "./Mapa";
 import { schemaContactoCorto } from "../utils/validationSchema";
@@ -45,13 +46,9 @@ const Contacto = () => {
   return (
     <Section id="contacto" tone="surface-alt">
       <Container>
-        <Reveal as="h2" className="mb-4 text-center">
+        <SectionTitle description="Contanos lo básico y te contactamos para avanzar con el presupuesto. Si ya tenés planos o más detalles, usá el formulario completo.">
           Hablemos de tu proyecto
-        </Reveal>
-        <Reveal as="p" delay={0.1} className="mx-auto mb-16 max-w-2xl text-center text-ink-muted">
-          Contanos lo básico y te contactamos para avanzar con el presupuesto. Si ya tenés planos o
-          más detalles, usá el formulario completo.
-        </Reveal>
+        </SectionTitle>
 
         <div className="grid gap-12 lg:grid-cols-2">
           <Reveal as="form" delay={0.15} onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -60,7 +57,7 @@ const Contacto = () => {
                 Nombre y apellido
               </label>
               <input id="nombre" className={inputClass} {...register("nombre")} />
-              {errors.nombre && <p className="mt-1 text-sm text-accent">{errors.nombre.message}</p>}
+              {errors.nombre && <p className="mt-1 text-sm text-red-600">{errors.nombre.message}</p>}
             </div>
 
             <div>
@@ -68,7 +65,7 @@ const Contacto = () => {
                 Teléfono
               </label>
               <input id="telefono" className={inputClass} {...register("telefono")} />
-              {errors.telefono && <p className="mt-1 text-sm text-accent">{errors.telefono.message}</p>}
+              {errors.telefono && <p className="mt-1 text-sm text-red-600">{errors.telefono.message}</p>}
             </div>
 
             <div>
@@ -82,7 +79,7 @@ const Contacto = () => {
                 {...register("tipoProyecto")}
               />
               {errors.tipoProyecto && (
-                <p className="mt-1 text-sm text-accent">{errors.tipoProyecto.message}</p>
+                <p className="mt-1 text-sm text-red-600">{errors.tipoProyecto.message}</p>
               )}
             </div>
 
@@ -91,7 +88,7 @@ const Contacto = () => {
                 m² aproximados
               </label>
               <input id="metros" type="number" className={inputClass} {...register("metros")} />
-              {errors.metros && <p className="mt-1 text-sm text-accent">{errors.metros.message}</p>}
+              {errors.metros && <p className="mt-1 text-sm text-red-600">{errors.metros.message}</p>}
             </div>
 
             <Button type="submit" variant="solid" disabled={isSending} className="mt-2">
@@ -108,7 +105,7 @@ const Contacto = () => {
               ¿Ya tenés planos o más detalles?{" "}
               <a
                 href="/contactanos"
-                className="text-accent underline underline-offset-4 hover:text-accent-dark"
+                className="text-accent-text underline underline-offset-4 hover:text-ink"
               >
                 Usá el formulario completo
               </a>
@@ -136,7 +133,7 @@ const Contacto = () => {
                   href="https://www.instagram.com/ares.steelframe?igsh=ZG1mODRrNGdqeHNs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent underline underline-offset-4 hover:text-accent-dark"
+                  className="text-accent-text underline underline-offset-4 hover:text-ink"
                 >
                   @ares.steelframe
                 </a>
@@ -146,7 +143,7 @@ const Contacto = () => {
             <ul className="grid grid-cols-2 gap-3 text-sm text-ink-muted">
               {SENALES_CONFIANZA.map(({ Icon, label }) => (
                 <li key={label} className="flex items-center gap-2">
-                  <Icon size={18} className="shrink-0 text-accent" aria-hidden="true" />
+                  <Icon size={18} className="shrink-0 text-accent-text" aria-hidden="true" />
                   {label}
                 </li>
               ))}

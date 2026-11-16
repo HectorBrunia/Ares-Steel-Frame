@@ -1,7 +1,8 @@
 /* eslint-disable react/prop-types */
 const TONE_CLASSES = {
-  surface: "bg-surface",
-  "surface-alt": "bg-surface-alt",
+  surface: "bg-surface text-ink",
+  "surface-alt": "bg-surface-alt text-ink",
+  steel: "bg-steel text-white",
 };
 
 const SPACING_CLASSES = {
@@ -14,7 +15,7 @@ const SPACING_CLASSES = {
  * sitio. Centraliza el `id` usado para anchors (nav/footer) en un solo
  * lugar por sección.
  *
- * @param {"surface"|"surface-alt"} [tone]
+ * @param {"surface"|"surface-alt"|"steel"} [tone]
  * @param {"default"|"compact"} [spacing]
  */
 const Section = ({

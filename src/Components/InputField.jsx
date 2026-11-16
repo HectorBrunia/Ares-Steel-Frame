@@ -9,7 +9,7 @@ const InputField = ({
 }) => {
   return (
     <div>
-      <label className="block font-semibold text-red-600">{label}</label>
+      <label className="block font-semibold text-ink">{label}</label>
       {isTextArea ? (
         <textarea
           {...register(name)}

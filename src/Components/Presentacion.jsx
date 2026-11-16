@@ -13,9 +13,8 @@ const HERO_IMAGE =
 
 // TODO: completar con datos reales del cliente.
 const METRICS = [
-  { value: "0", label: "m² construidos" },
-  { value: "0", label: "obras entregadas" },
-  { value: "0", label: "años de trayectoria" },
+  { value: "+15", label: "obras entregadas" },
+  { value: "6", label: "años de trayectoria" },
 ];
 
 const Presentacion = () => {
@@ -26,7 +25,7 @@ const Presentacion = () => {
       <img
         src={HERO_IMAGE}
         alt="Vivienda en Steel Framing construida por Ares Steel Frame"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="hero-photo absolute inset-0 h-full w-full object-cover"
         loading="eager"
         fetchPriority="high"
         decoding="async"
@@ -34,17 +33,30 @@ const Presentacion = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-black/25 to-black/65" />
 
       <Container className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 pt-24 text-center">
-        <h1 className="max-w-3xl text-white">Ares Steel Frame</h1>
-        <p className="font-heading text-xl font-medium text-white md:text-2xl">
+        <h1 className="max-w-3xl text-white">
+          <span className="block overflow-hidden pb-1">
+            <span className="hero-rise block">Ares Steel Frame</span>
+          </span>
+        </h1>
+        <p
+          className="hero-fade font-heading text-xl font-medium text-white md:text-2xl"
+          style={{ "--delay": "0.35s" }}
+        >
           Construcción moderna, eficiente y confiable
         </p>
-        <p className="max-w-2xl text-base text-white/90 md:text-lg">
+        <p
+          className="hero-fade max-w-2xl text-base text-white/90 md:text-lg"
+          style={{ "--delay": "0.5s" }}
+        >
           {/* TODO: completar con zona de trabajo, plazo típico y obras entregadas reales */}
           Construimos en Tandil y alrededores, con un plazo típico de obra de 4 a 6 meses y más de
-          50 obras entregadas en toda Argentina.
+          15 obras entregadas en toda Argentina.
         </p>
 
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+        <div
+          className="hero-fade mt-4 flex flex-col gap-4 sm:flex-row"
+          style={{ "--delay": "0.65s" }}
+        >
           <Button as={RouterLink} to="/contactanos" variant="solid">
             Pedir presupuesto
           </Button>
@@ -54,8 +66,8 @@ const Presentacion = () => {
         </div>
       </Container>
 
-      <Container className="relative z-10 mt-10">
-        <div className="grid grid-cols-3 divide-x divide-white/20 border-t border-white/20 py-6 text-center">
+      <Container className="hero-fade relative z-10 mt-10" style={{ "--delay": "0.9s" }}>
+        <div className="grid grid-cols-2 divide-x divide-white/20 border-t border-white/20 py-6 text-center">
           {METRICS.map(({ value, label }) => (
             <div key={label} className="px-2">
               <p className="font-heading text-2xl font-semibold md:text-3xl">{value}</p>
@@ -66,7 +78,7 @@ const Presentacion = () => {
       </Container>
 
       <motion.div
-        className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 text-white/70"
+        className="absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 text-white/70 md:block"
         animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
         transition={reduceMotion ? undefined : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
       >

@@ -32,7 +32,7 @@ export const faq = [
     id: "garantia",
     pregunta: "¿Qué garantía tiene la obra?",
     respuesta:
-      "Entregamos garantía escrita sobre la estructura y las terminaciones realizadas, además de contar con seguro de obra y ART para todo el equipo de trabajo.",
+      "Entregamos garantía escrita sobre la estructura y las terminaciones realizadas por nuestro equipo. La garantía cubre exclusivamente los trabajos ejecutados por ARES Steel Frame y no contempla daños, modificaciones o intervenciones realizadas posteriormente por terceros.\n\nAdemás, contamos con seguro de obra y ART para todo nuestro equipo de trabajo.",
   },
   {
     id: "mantenimiento",

@@ -2,40 +2,29 @@ import Container from "./ui/Container";
 import Section from "./ui/Section";
 import Reveal from "./ui/Reveal";
 import RevealGroup from "./ui/RevealGroup";
+import SectionTitle from "./ui/SectionTitle";
 import { comparativa } from "../utils/comparativa";
 
 const ComparisonTable = () => {
   return (
     <Section id="comparativa" tone="surface-alt">
       <Container>
-        <Reveal as="h2" className="mb-4 text-center">
+        <SectionTitle description="Una comparación honesta, criterio por criterio, para que decidas con información real.">
           Steel Frame vs. construcción tradicional
-        </Reveal>
-        <Reveal as="p" delay={0.1} className="mx-auto mb-16 max-w-2xl text-center text-ink-muted">
-          Una comparación honesta, criterio por criterio, para que decidas con información real.
-        </Reveal>
+        </SectionTitle>
 
         {/* Desktop: tabla semántica, mejor accesibilidad para datos tabulares */}
         <Reveal as="div" delay={0.15} className="hidden overflow-x-auto md:block">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-border">
-                <th
-                  scope="col"
-                  className="py-4 pr-4 font-heading text-sm font-semibold tracking-wide text-ink-muted uppercase"
-                >
+                <th scope="col" className="py-4 pr-4 text-sm font-medium text-ink-muted">
                   Criterio
                 </th>
-                <th
-                  scope="col"
-                  className="px-4 py-4 font-heading text-sm font-semibold tracking-wide text-accent uppercase"
-                >
+                <th scope="col" className="px-4 py-4 text-sm font-semibold text-accent-text">
                   Steel Frame
                 </th>
-                <th
-                  scope="col"
-                  className="py-4 pl-4 font-heading text-sm font-semibold tracking-wide text-ink-muted uppercase"
-                >
+                <th scope="col" className="py-4 pl-4 text-sm font-medium text-ink-muted">
                   Construcción tradicional
                 </th>
               </tr>
@@ -62,11 +51,11 @@ const ComparisonTable = () => {
                 <p className="font-heading font-semibold">{row.criterio}</p>
                 <div className="mt-3 grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium text-accent">Steel Frame</p>
+                    <p className="font-medium text-accent-text">Steel Frame</p>
                     <p className="mt-1 text-ink-muted">{row.steelFrame}</p>
                   </div>
                   <div>
-                    <p className="font-medium text-ink-muted">Tradicional</p>
+                    <p className="font-medium text-ink-muted">Construcción tradicional</p>
                     <p className="mt-1 text-ink-muted">{row.tradicional}</p>
                   </div>
                 </div>

@@ -2,7 +2,7 @@
 import { forwardRef } from "react";
 
 const VARIANT_CLASSES = {
-  solid: "bg-accent text-white hover:bg-accent-dark",
+  solid: "bg-accent text-ink hover:bg-accent-dark",
   outline: "border border-current bg-transparent hover:bg-current/10",
   ghost: "bg-transparent hover:bg-black/5",
 };
@@ -32,7 +32,7 @@ const Button = forwardRef(function Button(
   return (
     <Component
       ref={ref}
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-[4px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${sizeClass} ${variantClass} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-[4px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text disabled:cursor-not-allowed disabled:opacity-50 ${sizeClass} ${variantClass} ${className}`}
       {...props}
     >
       {children}

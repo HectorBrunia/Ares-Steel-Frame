@@ -19,22 +19,12 @@ export const sistemasConstructivos = [
   },
   {
     id: "prefabricado",
-    titulo: "Sistema Prefabricado (Panelizado)",
+    titulo: "Sistema Prefabricado (Panelizado en taller)",
     items: [
       "Los paneles estructurales se fabrican en taller o fábrica según los planos del proyecto.",
       "Se trasladan al sitio de la obra ya ensamblados para su instalación rápida.",
       "Reduce tiempos de ejecución y mejora la precisión en la construcción.",
       "Muy utilizado en construcciones modulares y proyectos con plazos ajustados.",
-    ],
-  },
-  {
-    id: "modular",
-    titulo: "Sistema Modular",
-    items: [
-      "Se construyen módulos completos en fábrica, con revestimientos y terminaciones incluidas.",
-      "Los módulos son transportados al sitio y ensamblados como un rompecabezas.",
-      "Se usa en viviendas prefabricadas, oficinas y edificios modulares.",
-      "Aporta rapidez extrema en la ejecución con mínimo trabajo en obra.",
     ],
   },
   {

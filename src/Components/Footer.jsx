@@ -18,7 +18,7 @@ const Footer = () => {
     <footer className="bg-ink py-12 text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 md:grid-cols-3">
         <div className="flex flex-col items-center md:items-start">
-          <img src="/logo.jpeg" alt="Ares Steel Framing" className="mb-4 h-16 w-auto rounded-sm" />
+          <img src="/logo-ares.jpg" alt="Ares Steel Framing" className="mb-4 h-16 w-auto rounded-sm" />
           <p className="text-center text-white/70 md:text-left">
             Construcción en seco con estructura de acero. Calidad y compromiso en cada proyecto.
           </p>

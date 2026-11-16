@@ -49,13 +49,13 @@ export const comparativa = [
   },
   {
     criterio: "Resistencia a hongos y humedad",
-    steelFrame: "Alta: no absorbe humedad ni desarrolla moho",
+    steelFrame: "Alta: no absorbe humedad ni desarrolla moho. En un muro bien ejecutado y aislado la humedad es casi nula",
     tradicional: "Vulnerable a humedad ascendente y aparición de moho",
   },
   {
     criterio: "Resistencia al fuego",
-    steelFrame: "El acero no es un material combustible",
-    tradicional: "Depende del material: la madera sí es combustible",
+    steelFrame: "El acero no es un material combustible, el resto de los materiales utilizados en los muros tienen una resistencia al fuego acorde a lo requerido",
+    tradicional: "Mampostería no tradicional: la madera sí es combustible",
   },
   {
     criterio: "Resistencia a la corrosión",

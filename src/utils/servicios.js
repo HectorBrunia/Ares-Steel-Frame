@@ -24,7 +24,7 @@ export const servicios = [
     imagen:
       "https://res.cloudinary.com/dquci1gzf/image/upload/w_900,h_675,c_fill,f_auto,q_auto/v1740990686/h3hk3ccgn9er8rj12s3j.jpg",
     imagenAlt: "Estructura de acero galvanizado montada en obra de construcción en seco",
-    ctaLabel: "Consultar",
+    ctaLabel: "Pedir presupuesto",
     ctaHref: "/contactanos",
   },
   {
@@ -36,7 +36,7 @@ export const servicios = [
     imagen:
       "https://res.cloudinary.com/dquci1gzf/image/upload/w_900,h_675,c_fill,f_auto,q_auto/v1740990707/nfym5mpdkou8tbsqgort.jpg",
     imagenAlt: "Vivienda terminada construida bajo la modalidad llave en mano",
-    ctaLabel: "Consultar",
+    ctaLabel: "Pedir presupuesto",
     ctaHref: "/contactanos",
   },
   {
@@ -48,7 +48,7 @@ export const servicios = [
     imagen:
       "https://res.cloudinary.com/dquci1gzf/image/upload/w_900,h_675,c_fill,f_auto,q_auto/v1740990643/tv4y121vvnt0kb8wkbay.jpg",
     imagenAlt: "Ampliación de vivienda en steel framing en proceso de obra",
-    ctaLabel: "Consultar",
+    ctaLabel: "Pedir presupuesto",
     ctaHref: "/contactanos",
   },
   {
@@ -60,7 +60,7 @@ export const servicios = [
     imagen:
       "https://res.cloudinary.com/dquci1gzf/image/upload/w_900,h_675,c_fill,f_auto,q_auto/v1740990643/zkpehdzmbfq3gestvpxy.jpg",
     imagenAlt: "Tabique de Drywall en construcción dentro de una vivienda",
-    ctaLabel: "Consultar",
+    ctaLabel: "Pedir presupuesto",
     ctaHref: "/contactanos",
   },
   {
@@ -72,7 +72,7 @@ export const servicios = [
     imagen:
       "https://res.cloudinary.com/dquci1gzf/image/upload/w_900,h_675,c_fill,f_auto,q_auto/v1740990642/rrnurpq9vw4bucn361yc.jpg",
     imagenAlt: "Cielorraso de PVC instalado en un ambiente interior",
-    ctaLabel: "Consultar",
+    ctaLabel: "Pedir presupuesto",
     ctaHref: "/contactanos",
   },
   {
@@ -84,7 +84,7 @@ export const servicios = [
     imagen:
       "https://res.cloudinary.com/dquci1gzf/image/upload/w_900,h_675,c_fill,f_auto,q_auto/v1740990645/qajipsebefhryzuqybyq.jpg",
     imagenAlt: "Deck de madera exterior construido sobre estructura de acero",
-    ctaLabel: "Consultar",
+    ctaLabel: "Pedir presupuesto",
     ctaHref: "/contactanos",
   },
 ];
