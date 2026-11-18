@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { BadgeCheck, FileCheck, HardHat, ShieldCheck } from "lucide-react";
 import Container from "./ui/Container";
 import Section from "./ui/Section";
 import Reveal from "./ui/Reveal";
@@ -10,16 +9,6 @@ import Button from "./ui/Button";
 import Mapa from "./Mapa";
 import { schemaContactoCorto } from "../utils/validationSchema";
 import { sendEmailContactoCorto } from "../utils/SendEmail";
-
-// TODO: confirmar con el cliente los datos reales (número de matrícula,
-// aseguradora, etc.) — por ahora son las señales de confianza pedidas,
-// sin el dato específico detrás de cada una.
-const SENALES_CONFIANZA = [
-  { Icon: BadgeCheck, label: "Matrícula profesional habilitante" },
-  { Icon: ShieldCheck, label: "Seguro de obra vigente" },
-  { Icon: HardHat, label: "ART para todo el equipo de trabajo" },
-  { Icon: FileCheck, label: "Garantía escrita sobre la obra" },
-];
 
 const inputClass =
   "w-full rounded-sm border border-border bg-surface px-4 py-2.5 text-ink outline-none transition-colors focus:border-accent";
@@ -139,15 +128,6 @@ const Contacto = () => {
                 </a>
               </div>
             </div>
-
-            <ul className="grid grid-cols-2 gap-3 text-sm text-ink-muted">
-              {SENALES_CONFIANZA.map(({ Icon, label }) => (
-                <li key={label} className="flex items-center gap-2">
-                  <Icon size={18} className="shrink-0 text-accent-text" aria-hidden="true" />
-                  {label}
-                </li>
-              ))}
-            </ul>
 
             <div className="overflow-hidden rounded-sm">
               <Mapa />
