@@ -26,6 +26,17 @@ const schema = yup.object().shape({
 
 export default schema;
 
+export const schemaContactoCorto = yup.object().shape({
+  nombre: yup.string().required("Ingresá tu nombre"),
+  telefono: yup.string().required("Ingresá un teléfono de contacto"),
+  tipoProyecto: yup.string().required("Contanos qué tipo de proyecto es"),
+  metros: yup
+    .number()
+    .typeError("Ingresá un número")
+    .positive("Debe ser un número positivo")
+    .required("Ingresá los m² aproximados"),
+});
+
 export const schemaTrabajo = yup.object().shape({
   nombreCompleto: yup.string().required("El nombre es obligatorio"),
   email: yup

@@ -1,97 +1,117 @@
-import { Parallax } from "react-scroll-parallax";
-import { motion } from "framer-motion";
-const services = [
-  {
-    title: "Construcción en seco",
-    description: "Método innovador que reemplaza la albañilería tradicional...",
-    image:
-      "https://res.cloudinary.com/dquci1gzf/image/upload/w_500,f_auto,q_auto/v1740990686/h3hk3ccgn9er8rj12s3j.jpg",
-  },
-  {
-    title: "Llave en mano",
-    description: "Nos encargamos de todo el proceso...",
-    image:
-      "https://res.cloudinary.com/dquci1gzf/image/upload/w_500,f_auto,q_auto/v1740990707/nfym5mpdkou8tbsqgort.jpg",
-  },
-  {
-    title: "Ampliaciones",
-    description: "Expansión de viviendas y espacios comerciales...",
-    image:
-      "https://res.cloudinary.com/dquci1gzf/image/upload/w_500,f_auto,q_auto/v1740990643/tv4y121vvnt0kb8wkbay.jpg",
-  },
-  {
-    title: "Cielorrasos y tabiques en Drywall",
-    description: "Solución versátil y moderna para interiores...",
-    image:
-      "https://res.cloudinary.com/dquci1gzf/image/upload/w_500,f_auto,q_auto/v1740990643/zkpehdzmbfq3gestvpxy.jpg",
-  },
-  {
-    title: "Cielorrasos en PVC",
-    description: "Opción estética y de bajo mantenimiento...",
-    image:
-      "https://res.cloudinary.com/dquci1gzf/image/upload/w_500,f_auto,q_auto/v1740990642/rrnurpq9vw4bucn361yc.jpg",
-  },
-  {
-    title: "Decks",
-    description: "Espacios exteriores resistentes y duraderos...",
-    image:
-      "https://res.cloudinary.com/dquci1gzf/image/upload/w_500,f_auto,q_auto/v1740990645/qajipsebefhryzuqybyq.jpg",
-  },
-];
+/* eslint-disable react/prop-types */
+import { useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Container from "./ui/Container";
+import Section from "./ui/Section";
+import Reveal from "./ui/Reveal";
+import RevealGroup from "./ui/RevealGroup";
+import SectionTitle from "./ui/SectionTitle";
+import { useActiveSection } from "../hooks/useActiveSection";
+import { servicios } from "../utils/servicios";
+
+const ServicioTexto = ({ servicio }) => (
+  <>
+    <span className="font-heading text-6xl font-semibold text-ink-muted/25">{servicio.numero}</span>
+    <h3 className="mt-4">{servicio.titulo}</h3>
+    <p className="mt-4 max-w-md text-ink-muted">{servicio.descripcion}</p>
+    <a
+      href={servicio.ctaHref}
+      className="mt-6 inline-block text-sm font-medium text-accent-text underline underline-offset-4 hover:text-accent-text-dark"
+    >
+      {servicio.ctaLabel} →
+    </a>
+  </>
+);
 
 const Servicios = () => {
+  const itemRefs = useRef([]);
+  const activeIndex = useActiveSection(itemRefs, { threshold: 0.4 });
+  const reduceMotion = useReducedMotion();
+  const activeServicio = servicios[activeIndex] ?? servicios[0];
+  const progressPercent = ((activeIndex + 1) / servicios.length) * 100;
+
   return (
-    <section
-      id="servicios"
-      className="relative -z-0 h-[3400px] lg:h-[3000px]  overflow-hidden"
-    >
-      <Parallax speed={-300}>
-        <div
-          className="h-[150vh] absolute -z-10 w-full top-[-320px] bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url(https://res.cloudinary.com/dquci1gzf/image/upload/f_auto,q_auto/v1740990649/fux5zyq4rjqkpkanlhca.jpg)`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        ></div>
-      </Parallax>
-      <Parallax speed={30}>
-        <div className="mx-auto backdrop-blur-sm pt-60 absolute top-60 z-10 w-full">
-          <h2 className="mx-auto text-4xl w-fit font-bold text-center mb-12">
-            Nuestros Servicios
-          </h2>
-          <div className="mx-auto flex flex-col gap-28 max-w-7xl items-center justify-center">
-            {services.map((service, index) => (
-              <motion.div
-                key={index}
-                className={`flex flex-col lg:flex-row items-center gap-6 ${
-                  index % 2 === 0 ? "lg:flex-row-reverse" : ""
-                }`}
-                initial={{ opacity: 0, scale: 0 }} // Inicialmente invisible y más abajo
-                whileInView={{ opacity: 1, scale: 1 }} // Se hace visible al entrar en pantalla
-                viewport={{ once: false, amount: 0.8 }} // Se activa cuando el 30% del elemento es visible
-                transition={{ duration: 1.5, ease: "easeOut" }} // Duración y suavidad de la animación
+    <Section id="servicios" tone="surface-alt">
+      <Container>
+        <SectionTitle>Nuestros Servicios</SectionTitle>
+
+        {/* Desktop: sticky scroll con indicador de progreso vertical */}
+        <div className="hidden lg:grid lg:grid-cols-[2px_1fr_1fr] lg:gap-12">
+          <div className="relative bg-border">
+            <div
+              className="absolute left-0 top-0 w-full bg-accent transition-[height] duration-300 ease-out"
+              style={{ height: `${progressPercent}%` }}
+            />
+          </div>
+
+          <div className="sticky top-[120px] h-fit">
+            {reduceMotion ? (
+              <ServicioTexto servicio={activeServicio} />
+            ) : (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeServicio.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <ServicioTexto servicio={activeServicio} />
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-24">
+            {servicios.map((servicio, index) => (
+              <div
+                key={servicio.id}
+                ref={(el) => (itemRefs.current[index] = el)}
+                className="flex min-h-[70vh] items-center"
               >
                 <img
-                  src={service.image}
-                  alt={service.title}
-                  className="lg:w-[500px] lg:h-[350px] w-[400px] h-[250px] object-cover rounded-lg shadow-md"
+                  src={servicio.imagen}
+                  alt={servicio.imagenAlt}
+                  loading="lazy"
+                  width={900}
+                  height={675}
+                  className="aspect-[4/3] w-full rounded-sm object-cover"
                 />
-                <div className="max-w-lg md:text-left">
-                  <h3 className="text-2xl text-center font-semibold">
-                    {service.title}
-                  </h3>
-                  <div className="bg-red-500 my-6 md:w-[500px] mx-auto h-[2px]"></div>
-                  <p className="text-gray-800  text-center mt-2">
-                    {service.description}
-                  </p>
-                </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
-      </Parallax>
-    </section>
+
+        {/* Mobile / tablet: tarjetas apiladas */}
+        <div className="flex flex-col gap-12 lg:hidden">
+          <RevealGroup>
+            {servicios.map((servicio) => (
+              <Reveal key={servicio.id} as="article">
+                <img
+                  src={servicio.imagen}
+                  alt={servicio.imagenAlt}
+                  loading="lazy"
+                  width={900}
+                  height={675}
+                  className="aspect-[4/3] w-full rounded-sm object-cover"
+                />
+                <span className="mt-4 block font-heading text-3xl font-semibold text-ink-muted/25">
+                  {servicio.numero}
+                </span>
+                <h3 className="mt-2">{servicio.titulo}</h3>
+                <p className="mt-2 text-ink-muted">{servicio.descripcion}</p>
+                <a
+                  href={servicio.ctaHref}
+                  className="mt-3 inline-block text-sm font-medium text-accent-text underline underline-offset-4 hover:text-accent-text-dark"
+                >
+                  {servicio.ctaLabel} →
+                </a>
+              </Reveal>
+            ))}
+          </RevealGroup>
+        </div>
+      </Container>
+    </Section>
   );
 };
 

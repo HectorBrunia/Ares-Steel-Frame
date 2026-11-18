@@ -8,7 +8,7 @@ const FileUpload = ({
 }) => {
   return (
     <div className="mt-4">
-      <label className="block font-semibold text-red-600">
+      <label className="block font-semibold text-ink">
         Sube tus planos o documentos
       </label>
 
@@ -23,7 +23,7 @@ const FileUpload = ({
         />
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-10 w-10 text-red-500"
+          className="h-10 w-10 text-accent-text"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -65,7 +65,7 @@ const FileUpload = ({
                 </div>
                 <button
                   onClick={() => removeFile(index)}
-                  className="bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-700 transition"
+                  className="bg-ink text-white text-xs px-2 py-1 rounded hover:bg-steel transition"
                 >
                   Eliminar
                 </button>
